@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Trade Dashboard</title>
+<style>
+body {
+  margin:0; font-family: Arial, sans-serif; background:#0f172a; color:white; text-align:center;
+}
+header { padding:20px; background:linear-gradient(90deg,#2563eb,#1e40af); }
+header h1 { margin:0; }
+.market { padding:20px; background:#111827; margin:10px; border-radius:10px; }
+#market-price { font-size:40px; margin:10px 0; }
+.updown { font-size:20px; color:#22c55e; }
+.actions button { padding:15px 30px; margin:10px; font-size:18px; border:none; border-radius:10px; cursor:pointer; }
+.buy { background:#22c55e; color:black; }
+.sell { background:#ef4444; color:white; }
+.wallet { padding:20px; background:#111827; margin:10px; border-radius:10px; }
+.wallet button { margin:10px; padding:10px 20px; border-radius:10px; border:none; cursor:pointer; background:#2563eb; color:white; }
+footer { padding:10px; font-size:12px; background:#111827; }
+.signals { padding:20px; }
+.card { background:#020617; padding:15px; margin-bottom:15px; border-radius:10px; box-shadow:0 0 10px #000; }
+.win { color:#22c55e; }
+.loss { color:#ef4444; }
+.join a { background:#22c55e; color:black; padding:12px 25px; text-decoration:none; border-radius:25px; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>📈 Real Trade</h1>
+<p>India's Trusted Trading Platform</p>
+</header>
+
+<section class="market">
+<h2>Market Price</h2>
+<div id="market-price">₹50,000</div>
+<div class="updown" id="market-trend">⬆ UP</div>
+</section>
+
+<section class="actions">
+<button class="buy">BUY</button>
+<button class="sell">SELL</button>
+</section>
+
+<section class="wallet">
+<h2>Wallet</h2>
+<div>Balance: ₹<span id="balance">10000</span></div>
+<button onclick="deposit()">Deposit</button>
+<button onclick="withdraw()">Withdraw</button>
+</section>
+
+<section class="signals">
+<h2>🔔 Recent Trades</h2>
+<div class="card">
+<h3>NIFTY BUY</h3>
+<p>Entry: 22450 | Target: 22520 | SL: 22410</p>
+<span class="win">✔ WIN</span>
+</div>
+<div class="card">
+<h3>BANKNIFTY SELL</h3>
+<p>Entry: 48200 | Target: 48050 | SL: 48300</p>
+<span class="loss">✖ LOSS</span>
+</div>
+</section>
+
+<section class="join">
+<h2>🚀 Telegram Channel</h2>
+<a href="https://t.me/yourchannel" target="_blank">Join Now</a>
+</section>
+
+<footer>
+<p>⚠ Market Risk Hai | © 2026 Real Trade</p>
+</footer>
+
+<script>
+let balance = 10000;
+let marketPrice = 50000;
+
+// Auto update market price
+function randomMarket() {
+    let change = Math.floor(Math.random() * 500) - 250; // -250 to +250
+    marketPrice += change;
+    document.getElementById('market-price').innerText = '₹' + marketPrice;
+    document.getElementById('market-trend').innerText = change >=0 ? '⬆ UP' : '⬇ DOWN';
+    document.getElementById('market-trend').style.color = change>=0?'#22c55e':'#ef4444';
+}
+setInterval(randomMarket,2000);
+
+// Deposit / Withdrawal
+function deposit() {
+    let amt = prompt("Enter deposit amount:");
+    if(amt && !isNaN(amt)){ balance += parseInt(amt); document.getElementById('balance').innerText = balance; }
+}
+function withdraw() {
+    let amt = prompt("Enter withdrawal amount:");
+    if(amt && !isNaN(amt) && parseInt(amt)<=balance){ balance -= parseInt(amt); document.getElementById('balance').innerText = balance; }
+    else { alert("Invalid amount"); }
+}
+
+// Buy/Sell Orders
+document.querySelector('.buy').onclick = ()=>{ 
+    if(balance<1000){ alert("Balance low"); return; }
+    balance -= 1000; 
+    document.getElementById('balance').innerText = balance;
+    alert('BUY order placed at ₹'+marketPrice);
+}
+document.querySelector('.sell').onclick = ()=>{ 
+    if(balance<1000){ alert("Balance low"); return; }
+    balance -= 1000; 
+    document.getElementById('balance').innerText = balance;
+    alert('SELL order placed at ₹'+marketPrice);
+}
+</script>
+
+</body>
+</html>
